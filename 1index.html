@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Befektetési Alapú Megtakarítás – Útmutató</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap');
+  :root{--bg-deep:#0a0d12;--bg-card:#111620;--bg-card2:#161c28;--accent:#00c9a7;--accent2:#3b82f6;--gold:#f0b429;--text-main:#e8ecf0;--text-muted:#7a8499;--text-dim:#4a5568;--border:rgba(255,255,255,0.07);--border-accent:rgba(0,201,167,0.3)}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg-deep);color:var(--text-main);font-family:'Inter',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,13,18,0.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:60px}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--accent);font-weight:600;letter-spacing:.02em}
+  .nav-links{display:flex;gap:.2rem;list-style:none}
+  .nav-links a{color:var(--text-muted);text-decoration:none;font-size:.73rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;padding:.35rem .65rem;border-radius:6px;transition:color .2s,background .2s}
+  .nav-links a:hover,.nav-links a.active{color:var(--accent);background:rgba(0,201,167,.08)}
+  .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 2rem 4rem;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:900px;height:900px;background:radial-gradient(ellipse,rgba(0,201,167,.07) 0%,transparent 65%);pointer-events:none}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:rgba(0,201,167,.1);border:1px solid var(--border-accent);border-radius:100px;padding:.35rem 1rem;font-size:.73rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:2rem}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,6vw,4.2rem);font-weight:700;line-height:1.12;max-width:800px;margin-bottom:1.5rem}
+  .hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .hero-sub{color:var(--text-muted);font-size:1.05rem;max-width:580px;margin-bottom:3rem;font-weight:300}
+  .hero-stats{display:flex;gap:3rem;justify-content:center;flex-wrap:wrap;margin-bottom:3.5rem}
+  .stat{text-align:center}
+  .stat-value{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--accent);line-height:1;margin-bottom:.35rem}
+  .stat-label{font-size:.73rem;color:var(--text-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+  .scroll-cue{display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--text-dim);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;animation:bounce 2s infinite}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+  section{padding:5rem 2rem;max-width:1100px;margin:0 auto}
+  .section-eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;line-height:1.2;margin-bottom:1rem}
+  .section-lead{color:var(--text-muted);font-size:1.02rem;max-width:660px;margin-bottom:3rem;font-weight:300}
+  .sep{width:100%;height:1px;background:var(--border)}
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+  .why-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:1.75rem;transition:border-color .2s}
+  .why-card:hover{border-color:var(--border-accent)}
+  .card-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:1rem}
+  .card-title{font-weight:600;font-size:1rem;margin-bottom:.6rem}
+  .card-text{color:var(--text-muted);font-size:.88rem;line-height:1.65}
+  .pocket-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2.5rem}
+  .pocket-a{background:linear-gradient(145deg,#0f1e2e,#0d1a28);border:1px solid rgba(59,130,246,.3);border-radius:16px;padding:2rem}
+  .pocket-b{background:linear-gradient(145deg,#0f2420,#0d1e1a);border:1px solid var(--border-accent);border-radius:16px;padding:2rem}
+  .pocket-label{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem}
+  .pocket-a .pocket-label{color:var(--accent2)}.pocket-b .pocket-label{color:var(--accent)}
+  .pocket-title{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin-bottom:1.25rem}
+  .pocket-list{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+  .pocket-list li{display:flex;align-items:flex-start;gap:.6rem;font-size:.87rem;color:var(--text-muted);line-height:1.5}
+  .pocket-list li::before{content:'›';font-size:1rem;font-weight:700;flex-shrink:0;margin-top:.05rem}
+  .pocket-a .pocket-list li::before{color:var(--accent2)}.pocket-b .pocket-list li::before{color:var(--accent)}
+  .combo-highlight{background:linear-gradient(135deg,rgba(0,201,167,.05),rgba(59,130,246,.05));border:1px solid rgba(0,201,167,.2);border-radius:14px;padding:2rem 2.5rem;display:flex;flex-wrap:wrap;gap:2rem;align-items:flex-start;margin-bottom:2rem}
+  .combo-col{flex:1;min-width:200px}
+  .combo-col h4{font-size:.73rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem}
+  .combo-col p{color:var(--text-muted);font-size:.87rem;line-height:1.6}
+  .quote-block{border-left:3px solid var(--accent);padding:1.25rem 1.75rem;background:rgba(0,201,167,.04);border-radius:0 12px 12px 0;margin:2rem 0}
+  .quote-block p{font-family:'Playfair Display',serif;font-size:1.1rem;font-style:italic;color:var(--text-main);line-height:1.65;margin-bottom:.5rem}
+  .quote-source{font-size:.78rem;color:var(--text-muted)}
+  .timeline{display:flex;flex-direction:column;position:relative;margin-bottom:3rem}
+  .timeline::before{content:'';position:absolute;left:22px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent2),var(--accent),var(--gold));opacity:.4}
+  .tl-item{display:flex;gap:1.5rem;padding:1.5rem 0}
+  .tl-dot{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.82rem;flex-shrink:0;position:relative;z-index:1}
+  .tl-dot.blue{background:rgba(59,130,246,.15);border:2px solid var(--accent2);color:var(--accent2)}
+  .tl-dot.teal{background:rgba(0,201,167,.15);border:2px solid var(--accent);color:var(--accent)}
+  .tl-dot.gold{background:rgba(240,180,41,.15);border:2px solid var(--gold);color:var(--gold)}
+  .tl-content h4{font-weight:600;font-size:1rem;margin-bottom:.35rem}
+  .tl-content p{color:var(--text-muted);font-size:.87rem;line-height:1.6}
+  .badge{display:inline-block;background:rgba(0,201,167,.12);color:var(--accent);border:1px solid rgba(0,201,167,.25);border-radius:6px;font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:.18rem .5rem}
+  .badge.gold{background:rgba(240,180,41,.1);color:var(--gold);border-color:rgba(240,180,41,.25)}
+  .badge.blue{background:rgba(59,130,246,.1);color:var(--accent2);border-color:rgba(59,130,246,.25)}
+  .alapok-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.25rem}
+  .alap-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:1.6rem;transition:border-color .2s,transform .2s}
+  .alap-card:hover{border-color:var(--border-accent);transform:translateY(-2px)}
+  .alap-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:.85rem;gap:1rem}
+  .alap-name{font-weight:700;font-size:.97rem;line-height:1.3;flex:1}
+  .alap-risk{display:flex;gap:3px;flex-shrink:0;align-items:center;margin-top:2px}
+  .risk-dot{width:8px;height:8px;border-radius:50%}
+  .risk-dot.on{background:var(--accent)}.risk-dot.off{background:var(--text-dim)}
+  .alap-focus{font-size:.74rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent2);margin-bottom:.75rem}
+  .alap-desc{font-size:.84rem;color:var(--text-muted);line-height:1.6;margin-bottom:1rem}
+  .alap-companies{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;margin-bottom:.9rem}
+  .alap-companies-label{font-size:.66rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:.4rem}
+  .alap-companies-list{font-size:.82rem;color:var(--text-muted);line-height:1.7}
+  .alap-companies-list strong{color:var(--text-main)}
+  .alap-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+  .tag{font-size:.7rem;font-weight:500;padding:.2rem .6rem;border-radius:100px;background:rgba(255,255,255,.05);color:var(--text-muted);border:1px solid var(--border)}
+  .tag.accent{background:rgba(0,201,167,.1);color:var(--accent);border-color:rgba(0,201,167,.2)}
+  .tag.blue{background:rgba(59,130,246,.1);color:var(--accent2);border-color:rgba(59,130,246,.2)}
+  .tag.gold{background:rgba(240,180,41,.1);color:var(--gold);border-color:rgba(240,180,41,.2)}
+  .ado-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+  .ado-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:1.5rem}
+  .ado-title{font-weight:600;font-size:.9rem;margin-bottom:.5rem;color:var(--gold)}
+  .ado-text{font-size:.85rem;color:var(--text-muted);line-height:1.6}
+  .kalk-box{background:var(--bg-card2);border:1px solid var(--border);border-radius:16px;padding:2.5rem}
+  .kalk-params{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.25rem;margin-bottom:2.5rem}
+  .kalk-param{text-align:center;padding:1.25rem;background:var(--bg-card);border-radius:12px;border:1px solid var(--border)}
+  .kalk-param-value{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--accent);margin-bottom:.3rem}
+  .kalk-param-label{font-size:.7rem;color:var(--text-dim);letter-spacing:.06em;text-transform:uppercase}
+  .kalk-result{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;background:linear-gradient(135deg,rgba(0,201,167,.08),rgba(59,130,246,.08));border:1px solid var(--border-accent);border-radius:12px;padding:1.75rem 2rem}
+  .kalk-result-label{font-size:.78rem;color:var(--text-muted);letter-spacing:.05em;text-transform:uppercase;font-weight:500;margin-bottom:.3rem}
+  .kalk-result-value{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--accent)}
+  .bar-chart{margin:2rem 0 0}
+  .bars{display:flex;align-items:flex-end;gap:6px;height:140px}
+  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}
+  .bar-fill{width:100%;border-radius:4px 4px 0 0;background:linear-gradient(to top,var(--accent2),var(--accent));opacity:.7;transition:opacity .2s}
+  .bar-col:hover .bar-fill{opacity:1}
+  .bar-label{font-size:.63rem;color:var(--text-dim);margin-top:.3rem}
+  .cost-table{width:100%;border-collapse:collapse;font-size:.87rem}
+  .cost-table th{text-align:left;padding:.75rem 1rem;color:var(--text-dim);font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--border)}
+  .cost-table td{padding:.9rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:top}
+  .cost-table tr:last-child td{border-bottom:none}
+  .cost-table td:first-child{color:var(--text-main);font-weight:500}
+  .cost-table td:last-child{color:var(--text-muted)}
+  .cost-table .bonus-row td:first-child{color:var(--accent)}
+  .cta-section{background:linear-gradient(135deg,rgba(0,201,167,.06),rgba(59,130,246,.06));border:1px solid var(--border-accent);border-radius:20px;text-align:center;padding:4rem 2rem;margin:0 auto 4rem;max-width:1100px}
+  .cta-section h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:1rem}
+  .cta-section p{color:var(--text-muted);margin-bottom:2rem;max-width:500px;margin-left:auto;margin-right:auto}
+  footer{border-top:1px solid var(--border);padding:2rem;text-align:center;color:var(--text-dim);font-size:.75rem;line-height:1.7;max-width:900px;margin:0 auto}
+  @media(max-width:720px){.pocket-wrapper{grid-template-columns:1fr}.ado-grid{grid-template-columns:1fr}.nav-links{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Befektetési Alapú Megtakarítás</div>
+  <ul class="nav-links">
+    <li><a href="#miert">Miért?</a></li>
+    <li><a href="#szamlak">A+B számla</a></li>
+    <li><a href="#ido">Időszakok</a></li>
+    <li><a href="#alapok">Portfóliók</a></li>
+    <li><a href="#ado">Adóelőny</a></li>
+    <li><a href="#kalkulator">Kalkuláció</a></li>
+    <li><a href="#koltseg">Költségek</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <h1>Vagyonépítés<br><span>két zsebben</span></h1>
+  <p class="hero-sub">Rugalmas, adóhatékony, devizaalapú megtakarítás – globális portfóliókkal, biztosítói jogi keretben, a kamatos kamat erejével.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-value">1,7–3,5%</div><div class="stat-label">Teljes költségmutató (TKM)</div></div>
+    <div class="stat"><div class="stat-value">28%</div><div class="stat-label">Adóteher-megtakarítás (10 év)</div></div>
+    <div class="stat"><div class="stat-value">9–12%</div><div class="stat-label">Hosszú portfólió átlaghozam</div></div>
+    <div class="stat"><div class="stat-value">100%</div><div class="stat-label">B-számla azonnali hozzáférés</div></div>
+  </div>
+  <div class="scroll-cue"><span>Görgess le</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 9l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+</div>
+
+<div class="sep"></div>
+
+<!-- MIÉRT -->
+<section id="miert">
+  <div class="section-eyebrow">Az alaplogika</div>
+  <h2 class="section-title">Miért befektetési eszközalap?</h2>
+  <p class="section-lead">A megtakarítás önmagában nem elég – az infláció és a forint strukturális gyengülése reálértékben erodálja a tőkét. A megoldás: profi alapkezelők, diverzifikált globális kitettség, biztosítói keretben.</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="card-icon" style="background:rgba(0,201,167,.1)">💰</div>
+      <div class="card-title">Nem kell „gazdagnak" lenni</div>
+      <p class="card-text">Havi kisebb összeggel is elérhetők a világ legnagyobb alapkezelői (BlackRock, Vanguard, Fidelity) – pontosan ugyanazokba a portfóliókba, mint az intézményi befektetők. Kamatadó-mentes keretben.</p>
+    </div>
+    <div class="why-card">
+      <div class="card-icon" style="background:rgba(59,130,246,.1)">🌍</div>
+      <div class="card-title">EUR / USD devizaalap</div>
+      <p class="card-text">Az euró az elmúlt 10 évben közel 30%-ot erősödött a forinthoz képest. A portfólió nagy része EUR és USD eszközökbe fektet – ez önmagában inflációvédelem a forint strukturális gyengülése ellen.</p>
+    </div>
+    <div class="why-card">
+      <div class="card-icon" style="background:rgba(240,180,41,.1)">🛡️</div>
+      <div class="card-title">Szolvencia II – kötelező biztonság</div>
+      <p class="card-text">A legszigorúbb uniós tőkekövetelmény-rendszer szerint működik. A hazai biztosítói szektor átlagosan ~190–200%-os szavatolótőke-mutatóval rendelkezik – a kötelező minimum közel kétszerese.</p>
+    </div>
+    <div class="why-card">
+      <div class="card-icon" style="background:rgba(0,201,167,.1)">📈</div>
+      <div class="card-title">Átlagár-hatás véd a volatilitástól</div>
+      <p class="card-text">Rendszeres befizetések esetén eséskor több egységet vesz a rendszer, emelkedéskor kevesebbet – az átlagos belépési ár automatikusan simul az évek során. Ez véd a rossz időzítés ellen.</p>
+    </div>
+    <div class="why-card">
+      <div class="card-icon" style="background:rgba(59,130,246,.1)">🔒</div>
+      <div class="card-title">Végrehajtástól védett számla</div>
+      <p class="card-text">A biztosítói életbiztosítási számla a végrehajtási törvény alapján végrehajtás alól mentesített. Vállalkozóknak, önfoglalkoztatóknak különösen fontos – a befektetett vagyon jogi kockázat esetén is védett.</p>
+    </div>
+    <div class="why-card">
+      <div class="card-icon" style="background:rgba(240,180,41,.1)">♾️</div>
+      <div class="card-title">Kamatos kamat – az egyetlen trükk</div>
+      <p class="card-text">„A nagy pénz nem a vételben és az eladásban van, hanem a várakozásban." – Charlie Munger. Az S&amp;P 500 átlagos éves hozama az elmúlt 10 évben 13,5% volt. Aki érti a kamatos kamatot, az kapja. Aki nem, az fizeti.</p>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- A+B SZÁMLA -->
+<section id="szamlak">
+  <div class="section-eyebrow">A stratégia szíve</div>
+  <h2 class="section-title">Az A+B zseb – párhuzamos vagyonépítés</h2>
+  <p class="section-lead">A termék ereje nem egyetlen számlában rejlik, hanem kettőben – párhuzamosan, eltérő céllal és eltérő hozzáféréssel. A két zseb együtt fedi le a rövid, közép és hosszú távú célokat egyszerre.</p>
+  <div class="pocket-wrapper">
+    <div class="pocket-a">
+      <div class="pocket-label">A zseb – Rendszeres számla</div>
+      <div class="pocket-title">Hosszú táv</div>
+      <ul class="pocket-list">
+        <li>Rendszeres havi / negyedéves / féléves befizetés</li>
+        <li>Hosszú távú célokra: ingatlan önerő, nyugdíj, örökség</li>
+        <li>10. évtől: 100% kamatadó + szocho mentesség (28% adóelőny)</li>
+        <li>6. évtől: az adóteher megfeleződik a hozamon</li>
+        <li>A tőke nagyobb része bármikor hozzáférhető (főszámla)</li>
+        <li>37. hónaptól: 4×6 hónap szüneteltetési lehetőség</li>
+        <li>4. évtől csökkenthető a befizetés (min. 180 000 Ft/év)</li>
+        <li>Lojalitási bónuszok + hozamplusz bónusz aktív</li>
+      </ul>
+    </div>
+    <div class="pocket-b">
+      <div class="pocket-label">B zseb – Eseti (rendkívüli) számla</div>
+      <div class="pocket-title">Rövid–közép táv</div>
+      <ul class="pocket-list">
+        <li>Egyszeri, rugalmas befizetések bármikor, bármekkora összeggel</li>
+        <li>Rövid–közép célokra: autó, utazás, tartalék, váratlan kiadás</li>
+        <li>100%-ban hozzáférhető azonnal – az első naptól</li>
+        <li>5. évtől: a befizetéstől számítva teljes adómentesség</li>
+        <li>Részkivételnél nem sérül a bent maradt összeg adózási periódusa</li>
+        <li>Az A zsebből teljesen elkülönített – külön portfólió is beállítható</li>
+        <li>Egyszeri nagyobb összeg rövid idejű parkoltatására is alkalmas</li>
+      </ul>
+    </div>
+  </div>
+  <div class="combo-highlight">
+    <div class="combo-col">
+      <h4>Miért érdemes egyszerre használni?</h4>
+      <p>Az első 3 évben az A zseb szerződéskötési díjai elkülönítve vannak, de a B zseb 100%-ban likvid. Rövid célokat a B fedezi, az A háborítatlanul növekszik a kamatos kamat törvénye szerint.</p>
+    </div>
+    <div class="combo-col">
+      <h4>Példa – 100 000 Ft / hó</h4>
+      <p><strong style="color:var(--accent2)">50 000 Ft → A zseb:</strong> ingatlan önerő, nyugdíj-kiegészítés<br>
+      <strong style="color:var(--accent)">50 000 Ft → B zseb:</strong> autó 3 év múlva, nyaralás<br><br>
+      A két zsebben eltérő portfólió futhat – pl. konzervatív kötvény + dinamikus részvény egyszerre.</p>
+    </div>
+    <div class="combo-col">
+      <h4>Adóelőny összesítve</h4>
+      <p>A zseb: 10. évtől 28% adóteher elmarad (15% SZJA + 13% szocho a hozamra)<br>
+      B zseb: 5. évtől befizetésenként adómentes<br>
+      Öröklés: illetékmentes, hagyatéki eljáráson kívül kerül kifizetésre</p>
+    </div>
+  </div>
+  <div class="quote-block">
+    <p>„A megtakarítás elsősorban fegyelmezettség kérdése. A struktúra teszi könnyűvé a fegyelmet."</p>
+    <div class="quote-source">Tanácsadói gondolat</div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- IDŐSZAKOK -->
+<section id="ido">
+  <div class="section-eyebrow">Hozzáférhetőség időben</div>
+  <h2 class="section-title">Az A számla fázisai – mi mikor érhető el?</h2>
+  <p class="section-lead">A rendszeres számla nem egyforma minden évben. Vannak hűség-szakaszok, bónusz-mérföldkövek és adófordulók. Ez a térkép mutatja, mikor mi aktiválódik.</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot blue">1–3</div>
+      <div class="tl-content">
+        <h4>Tőkeképzés – hűség időszak <span class="badge blue">Első 3 év</span></h4>
+        <p>A szerződéskötési díj (éves befizetés 102%-a) elkülönítése zajlik a lojalitási számlán – ez a rész ebben az időszakban nem hozzáférhető. A főszámla tőkéjének <strong style="color:var(--accent)">~50%-a</strong> azonban ki is vehető szükség esetén. A B zseb közben <strong style="color:var(--accent)">100%-ban szabad</strong>. A lojalitási elkülönítés a bónuszrendszeren keresztül a futamidő során teljesen kompenzálódik.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot teal">4–6</div>
+      <div class="tl-content">
+        <h4>Első bónusz-mérföldkő <span class="badge">Cél 1. – 6. év</span></h4>
+        <p>A tőke egyre nagyobb hányada válik hozzáférhetővé. A befizetés a 4. évtől csökkenthető 180 000 Ft/évre. A 37. hónaptól szüneteltetési lehetőség (4×6 hónap). A <strong style="color:var(--accent)">6. évfordulótól</strong> a rendszeres számla hozamának adóterhe megfeleződik – az első érzékelhető adófordulat. Díjnagyság-bónusz aktiválódik (3–5%, min. 240 000 Ft/év befizetésnél).</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot teal">7–10</div>
+      <div class="tl-content">
+        <h4>A kamatos kamat beérik <span class="badge">Cél 2. – 10. év</span></h4>
+        <p>A kamatos kamat hatása itt válik igazán látványossá – a görbe meredeksége megugrik. A <strong style="color:var(--accent)">10. évfordulótól 100%-os adómentesség</strong>: sem kamatadó (15%), sem szocho (13%) nem terheli a hozamot. Első lojalitási bónusz jóváírás megtörténik. Hűség bónusz aktív (5%/év a 4. évtől). A megtakarított adó összege ekkorra már tipikusan 1,5–2 millió Ft felett van.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot gold">11–15</div>
+      <div class="tl-content">
+        <h4>Maximális hozamfázis <span class="badge gold">Cél 3. – 15. év</span></h4>
+        <p>A vagyon csúcsán: teljes adómentesség, hűségbónusz, hozamplusz bónusz, befektetési költségvisszatérítés – mind aktív egyszerre. A szerződés <strong style="color:var(--gold)">határozatlan idejű</strong> – folytatható 15 év után is (pl. gyermek önereje, generációs vagyonátadás). Öröklés esetén illetékmentes, hagyatéki eljáráson kívül, azonnali hatállyal kerül kifizetésre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ALAPOK -->
+<section id="alapok">
+  <div class="section-eyebrow">Portfóliók</div>
+  <h2 class="section-title">Elérhető befektetési portfóliók</h2>
+  <p class="section-lead">A megtakarítás mögött álló portfóliókosár a világ legismertebb tőzsdei indexeibe és vállalatiba fektet. Évente kétszer díjmentesen cserélhető a kockázati étvágy és a cél szerint. A ● jelöli a kockázati szintet (1–5 skála).</p>
+  <div class="alapok-grid">
+
+    <div class="alap-card">
+      <div class="alap-header">
+        <div class="alap-name">Osztalékvadász Részvény Portfólió</div>
+        <div class="alap-risk"><div class="risk-dot on"></div><div class="risk-dot on"></div><div class="risk-dot on"></div><div class="risk-dot off"></div><div class="risk-dot off"></div></div>
+      </div>
+      <div class="alap-focus">Globális · Osztalékfizető nagyvállalatok</div>
+      <p class="alap-desc">A világ legnagyobb, rendszeresen magas osztalékot fizető vállalatait gyűjti össze. Az osztalék a hozam mellé automatikusan visszaforgatódik – erősítve a kamatos kamat hatást. Klasszikus, hosszú távú, defensív stratégia.</p>
+      <div class="alap-companies">
+        <div class="alap-companies-label">Jellemző vállalatok az alapban</div>
+        <div class="alap-companies-list">
+          <strong>Gyógyszer / FMCG:</strong> AbbVie (immunterápiás gyógyszerek, USA), Johnson &amp; Johnson, Procter &amp; Gamble (Pampers, Gillette)<br>
+          <strong>Élelmiszer / ital:</strong> Coca-Cola, PepsiCo (snack + ital), Nestlé<br>
+          <strong>Tech osztalék:</strong> Apple, Microsoft, Texas Instruments (félvezető)<br>
+          <strong>Indexek:</strong> S&amp;P 500, NASDAQ, DAX, CAC40
+        </div>
+      </div>
+      <div class="alap-tags"><span class="tag accent">Ajánlott alap</span><span class="tag">USD ~80%</span><span class="tag">EUR ~16%</span><span class="tag">Mérsékelt kockázat</span></div>
+    </div>
+
+    <div class="alap-card">
+      <div class="alap-header">
+        <div class="alap-name">USA Részvény Portfólió</div>
+        <div class="alap-risk"><div class="risk-dot on"></div><div class="risk-dot on"></div><div class="risk-dot on"></div><div class="risk-dot on"></div><div class="risk-dot off"></div></div>
+      </div>
+      <div class="alap-focus">Egyesült Államok · S&amp;P 500 / NASDAQ / DowJones</div>
+      <p class="alap-desc">A világ legnagyobb és leglikvidebb tőkepiacára összpontosít. A három nagy amerikai index összesített kapitalizációja meghaladja az 50 000 milliárd dollárt. Hosszú távon az egyik legvonzóbb növekedési kitettség. Deviza: USD (~99%).</p>
+      <div class="alap-companies">
+        <div class="alap-companies-label">Jellemző vállalatok az alapban</div>
+        <div class="alap-companies-list">
+          <strong>Tech óriások:</strong> Microsoft (Azure felhő + OpenAI partner), Apple (iPhone ökoszisztéma), Nvidia (AI chipek, adatközpontok), Alphabet (Google, YouTube, DeepMind), Meta (Facebook, Instagram, AI lab)<br>
+          <strong>E-kereskedelem / cloud:</strong> Amazon (AWS felhő + retail), Salesforce<br>
+          <strong>Pénzügy / egyéb:</strong> JPMorgan Chase, Berkshire Hathaway (Buffett)
+        </div>
+      </div>
+      <div class="alap-tags"><span class="tag">USD ~99%</span><span class="tag blue">Dinamikus</span><span class="tag">S&amp;P 500 · NASDAQ · DowJones</span></div>
+    </div>
+
+    <div class="alap-card">
+      <div class="alap-header">
+        <div class="alap-name">Európa Részvény Portfólió</div>
+        <div class="alap-risk"><div class="risk-dot on"></div><div class="risk-dot on"></div><div class="risk-dot on"></div><div class="risk-dot off"></div><div class="risk-dot off"></div></div>
+      </div>
+      <div class="alap-focus">Nyugat-Európa · 5 vezető tőzsde · EUR alap</div>
+      <p class="alap-desc">A fejlett nyugat-európai piacok legnagyobb vállalatait fogja össze 5 országon át. EUR devizán fektet – ideális a forint-kockázat diverzifikálásához anélkül, hogy teljes USD-kitettséget kelljen vállalni.</p>
+      <div class="alap-companies">
+        <div class="alap-companies-label">Jellemző vállalatok az alapban</div>
+        <div class="alap-companies-list">
+          <strong>Technológia / félvezető:</strong> ASML (holland – chipgyártó berendezések, de facto monopol pozíció), SAP (német – vállalati szoftver, ERP)<br>
+          <strong>Luxus / fogyasztói:</strong> LVMH (Louis Vuitton, Dior, Moët &amp; Chandon), L'Oréal, Hermès<br>
+          <strong>Energia / ipari:</strong> Schneider Electric, Siemens, TotalEnergies, Airbus (repülőgép)<br>
+          <strong>Indexek:</strong> DAX (DE), CAC40 (FR), FTSE (UK), IBEX (ES), FTSE MIB (IT)
+        </div>
+      </div>
+      <div class="alap-tags"><span class="tag">EUR ~98%</span><span class="tag">Mérsékelt kockázat</span></div>
+    </div>
+
+    <div class="alap-card">
+      <div class="alap-header">
+        <div class="alap-name">Technológiai Jövő Portfólió</div>
+        <div class="alap-risk"><div class="risk-dot on"></div><div class="risk-dot on"></div><div class="risk-dot on"></div><div class="risk-dot on"></div><div class="risk-dot on"></div></div>
+      </div>
+      <div class="alap-focus">Globális Tech · AI · Zöld átállás · Félvezetők</div>
+      <p class="alap-desc">A technológiai és ipari átalakulás részvényeibe koncentrál: mesterséges intelligencia, elektromobilitás, zöld energia, felhőrendszerek, félvezetők. Legmagasabb kockázatú, de kiemelkedő hosszú távú növekedési potenciál. USD + EUR alapú.</p>
+      <div class="alap-companies">
+        <div class="alap-companies-label">Jellemző vállalatok az alapban</div>
+        <div class="alap-companies-list">
+          <strong>AI / chip:</strong> Nvidia (GPU, adatközpont AI), AMD (processzor), Broadcom (hálózati chip), TSMC (chipgyártás, Taiwan), ASML<br>
+          <strong>Platform tech:</strong> Microsoft (Azure + OpenAI), Alphabet (DeepMind / Gemini), Meta (AI laboratórium, AR szemüveg)<br>
+          <strong>Elektromobilitás / zöld energia:</strong> Tesla, BYD (kínai EV gyártó), Infineon Technologies, First Solar<br>
+          <strong>Indexek:</strong> S&amp;P 500, NASDAQ, DAX, Nikkei (JP), Shanghai (CN)
+        </div>
+      </div>
+      <div class="alap-tags"><span class="tag blue">Max kockázat</span><span class="tag">USD ~96%</span><span class="tag">Legmagasabb növekedési potenciál</span></div>
+    </div>
+
+    <div class="alap-card">
+      <div class="alap-header">
+        <div class="alap-name">Globális Vegyes Portfólió</div>
+        <div class="alap-risk"><div class="risk-dot on"></div><div class="risk-dot on"></div><div class="risk-dot on"></div><div class="risk-dot off"></div><div class="risk-dot off"></div></div>
+      </div>
+      <div class="alap-focus">Teljes diverzifikáció · Részvény + Kötvény mix</div>
+      <p class="alap-desc">A világ összes főbb régiójára és eszközosztályára kiterjedő vegyes portfólió. Részvény (~60%) és kötvény (~40%) komponenst egyszerre tartalmaz – csökkentett volatilitással, megőrzött hozampotenciállal. Első megtakarítóknak vagy kockázatkerülőknek ideális belépési pont.</p>
+      <div class="alap-companies">
+        <div class="alap-companies-label">Jellemző kitettség az alapban</div>
+        <div class="alap-companies-list">
+          <strong>Részvény rész (~60%):</strong> Microsoft, Nvidia, Apple, Alphabet, Samsung (Korea), ASML, Nestlé<br>
+          <strong>Kötvény rész (~40%):</strong> USA kincstárjegy, Német, Francia állampapírok; Investment Grade vállalati kötvények<br>
+          <strong>Régiók:</strong> USA, Nyugat-Európa, Japán (Nikkei), Kína (Shanghai), Dél-Korea (KOSPI)<br>
+          <strong>ETF partnerek:</strong> BlackRock, Amundi, Vanguard, State Street
+        </div>
+      </div>
+      <div class="alap-tags"><span class="tag">USD ~60% · EUR ~40%</span><span class="tag accent">Kiegyensúlyozott</span></div>
+    </div>
+
+    <div class="alap-card">
+      <div class="alap-header">
+        <div class="alap-name">Közép-Európai Részvény Portfólió</div>
+        <div class="alap-risk"><div class="risk-dot on"></div><div class="risk-dot on"></div><div class="risk-dot on"></div><div class="risk-dot off"></div><div class="risk-dot off"></div></div>
+      </div>
+      <div class="alap-focus">Regionális · Feltörekvő piacok · Felzárkózó potenciál</div>
+      <p class="alap-desc">Lengyelország, Románia, Csehország, Magyarország és Ausztria vezető tőzsdéibe fektet. A régió EU-s forrásbeáramlása és gazdasági felzárkózása komoly hozampotenciált hordoz, diverzifikált devizakitettséggel.</p>
+      <div class="alap-companies">
+        <div class="alap-companies-label">Jellemző vállalatok az alapban</div>
+        <div class="alap-companies-list">
+          <strong>Pénzügy / bank:</strong> Erste Group (Ausztria – regionális bankóriás, 7 ország), OTP Bank (HU – CEE terjeszkedés), Bank Pekao (PL – Lengyelország 2. legnagyobb bankja)<br>
+          <strong>Energia / vegyipar:</strong> PKN Orlen (Lengyelország – olaj, gáz, petrolkémia, töltőhálózat), MOL (HU – olaj, gáz)<br>
+          <strong>Telekommunikáció:</strong> Magyar Telekom, T-Mobile Polska, O2 Czech Republic<br>
+          <strong>Indexek:</strong> WIG (PL), BET (RO), PX (CZ), BUX (HU), ATX (AT)
+        </div>
+      </div>
+      <div class="alap-tags"><span class="tag">EUR · PLN · CZK · HUF mix</span><span class="tag gold">Felzárkózó potenciál</span></div>
+    </div>
+
+    <div class="alap-card">
+      <div class="alap-header">
+        <div class="alap-name">Magyar Tőzsdei Portfólió</div>
+        <div class="alap-risk"><div class="risk-dot on"></div><div class="risk-dot on"></div><div class="risk-dot on"></div><div class="risk-dot on"></div><div class="risk-dot off"></div></div>
+      </div>
+      <div class="alap-focus">BUX index · Hazai blue-chip vállalatok · 100% HUF</div>
+      <p class="alap-desc">A hazai tőzsdei blue-chip szegmens teljesítményét követi. Az 5 legnagyobb magyar tőzsdei vállalat súlyának megfelelő arányban fektet, kisebb papírokkal kiegészítve. Azoknak ideális, akik a hazai piacba hisznek és a BUX felértékelődésére fogadnak.</p>
+      <div class="alap-companies">
+        <div class="alap-companies-label">Jellemző vállalatok az alapban</div>
+        <div class="alap-companies-list">
+          <strong>Pénzügy:</strong> OTP Bank – Magyarország vezető bankja, 10+ országgal aktív CEE terjeszkedés, erős profitabilitás<br>
+          <strong>Energia / vegyipar:</strong> MOL – olaj, gáz, petrolkémia, töltőhálózat (Közép-Európa)<br>
+          <strong>Gyógyszer:</strong> Richter Gedeon – generikus és originális gyógyszer, erős EU és CIS export<br>
+          <strong>Telekommunikáció:</strong> Magyar Telekom – T-Mobile mobil, internet, TV<br>
+          <strong>Holding:</strong> Opus Global (vegyes ipari portfólió)<br>
+          <strong>Index:</strong> BUX
+        </div>
+      </div>
+      <div class="alap-tags"><span class="tag">HUF 100%</span><span class="tag gold">BUX felértékelődési potenciál</span></div>
+    </div>
+
+    <div class="alap-card">
+      <div class="alap-header">
+        <div class="alap-name">Kötvény Portfólió</div>
+        <div class="alap-risk"><div class="risk-dot on"></div><div class="risk-dot on"></div><div class="risk-dot off"></div><div class="risk-dot off"></div><div class="risk-dot off"></div></div>
+      </div>
+      <div class="alap-focus">Állampapír + Vállalati kötvény · Alacsony volatilitás</div>
+      <p class="alap-desc">Hazai és külföldi kötvénypiacra fókuszál. Az állami adósságkezelő által kibocsátott papírokat és a piacon elérhető legjobb kamatozású kötvényeket veszi. Alacsony kockázat, stabil hozam – ideális diverzifikáló a részvény-túlsúlyos portfólió mellé.</p>
+      <div class="alap-companies">
+        <div class="alap-companies-label">Jellemző kitettség az alapban</div>
+        <div class="alap-companies-list">
+          <strong>Hazai kötvény (80%):</strong> Magyar állampapírok (ÁKK); MAX Composite index – átlagosan 3–7 éves futamidejű papírok<br>
+          <strong>Globális kötvény (20%):</strong> Bloomberg Global-Aggregate Total Return Index – fejlett piaci vegyes kötvények (USA, EU, JP), USD<br>
+          <strong>Jellemző futamidő mix:</strong> rövid és középlejáratú papírok keveréke, mérsékelt árfolyamkockázat
+        </div>
+      </div>
+      <div class="alap-tags"><span class="tag">HUF ~91%</span><span class="tag accent">Konzervatív</span><span class="tag">Alacsony volatilitás</span></div>
+    </div>
+
+    <div class="alap-card">
+      <div class="alap-header">
+        <div class="alap-name">Rövid Kötvény Portfólió</div>
+        <div class="alap-risk"><div class="risk-dot on"></div><div class="risk-dot off"></div><div class="risk-dot off"></div><div class="risk-dot off"></div><div class="risk-dot off"></div></div>
+      </div>
+      <div class="alap-focus">Rövid lejáratú állampapírok · Likviditás-közeli</div>
+      <p class="alap-desc">Kizárólag rövid lejáratú (1–3 éves) állampapírokat és kötvényeket tart. Minimális árfolyamkockázat, stabil értékmegőrzés. Az eseti (B) számla ideális párosa: rövid parkolóként működik, ha valaki nem akar részvénykockázatot vállalni a likvid zsebben.</p>
+      <div class="alap-companies">
+        <div class="alap-companies-label">Jellemző kitettség az alapban</div>
+        <div class="alap-companies-list">
+          <strong>Hazai rövid kötvény (80%):</strong> RMAX Index – 1 éven belüli lejáratú magyar állampapírok, minimális időkockázat, magas likviditás<br>
+          <strong>Globális rövid kötvény (20%):</strong> Bloomberg Global Aggregate 1-3 Years Total Return Index – rövid fejlett piaci kötvények (USA, EU)<br>
+          <strong>Jellemző futamidő:</strong> 3 hónap – 3 év; gyors likviditás, alacsony hozamingadozás, biztonságos parkoló
+        </div>
+      </div>
+      <div class="alap-tags"><span class="tag">HUF ~94%</span><span class="tag accent">Legkonzervatívabb</span><span class="tag">Ideális B zsebhez</span></div>
+    </div>
+
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ADÓELŐNYÖK -->
+<section id="ado">
+  <div class="section-eyebrow">Jogi és adózási előnyök</div>
+  <h2 class="section-title">Amit az állam visszaad</h2>
+  <p class="section-lead">A biztosítói keret nem csupán marketing – törvényileg rögzített adóelőnyök, amelyek évente tíz-százezreket hagynak a befektető zsebében, és hosszú távon milliós különbséget eredményeznek.</p>
+  <div class="ado-grid">
+    <div class="ado-card">
+      <div class="ado-title">⚡ 10 év után – teljes hozamadó-mentesség</div>
+      <p class="ado-text">A rendszeres (A) számla hozamát a 10. évfordulótól nem terheli sem kamatadó (15%), sem szocho (13%). Ez <strong style="color:var(--text-main)">28%-os adóelőny</strong> – a hozam teljes egészében a befektetőnél marad és tovább kamatozik. Bankszámla-kamaton vagy TBSZ-en ez az adóteher minden évben levonódik.</p>
+    </div>
+    <div class="ado-card">
+      <div class="ado-title">📉 6. évtől – megfeleződő adóteher</div>
+      <p class="ado-text">A 6. évfordulótól a rendszeres számla hozamának adóvonzata megfeleződik – nem kell a teljes 10 évet kivárni az első kedvezményhez. Ez különösen releváns, ha valaki rugalmasan szeretne részleges kivételeket kezelni a középső futamidőben.</p>
+    </div>
+    <div class="ado-card">
+      <div class="ado-title">⏱️ 5. évtől – eseti (B) számla adómentes</div>
+      <p class="ado-text">Az eseti (B) számlán a befizetéstől számított 5 év elteltével adómentessé válik a hozam. Részleges kivételnél a bent maradt tőke adózási periódusa nem sérül – vagyis nem „nullázódik" az adóóra. Rugalmas, kamatadó-mentes rövid-közép parkoló.</p>
+    </div>
+    <div class="ado-card">
+      <div class="ado-title">🏛️ Öröklés – illetékmentes, hagyatékon kívül</div>
+      <p class="ado-text">A megtakarítás teljes értéke a megjelölt kedvezményezettnek kerül kifizetésre a hagyatéki eljáráson kívül, azonnali hatállyal. A normál öröklési illeték (az örökölt vagyon értékének 18%-a) teljes egészében elesik. Generációs vagyonátadásra kiválóan alkalmas.</p>
+    </div>
+    <div class="ado-card">
+      <div class="ado-title">🔒 Végrehajtástól védett számla</div>
+      <p class="ado-text">A biztosítói életbiztosítási számla törvény által végrehajtás alól mentesített. Önfoglalkoztatóknak, vállalkozóknak, szabadfoglalkozásúaknak kiemelt relevanciájú – egy jogi vita, felszámolás vagy ítélet sem érintheti a befektetett vagyont.</p>
+    </div>
+    <div class="ado-card">
+      <div class="ado-title">💱 Devizabázis – forintgyengülés ellen</div>
+      <p class="ado-text">Az eszközalapok döntő hányada EUR és USD alapon befektetve. Az euró az elmúlt 10 évben közel 30%-ot erősödött a forinthoz képest – ez nem hozam, hanem az árfolyamváltozásból fakadó reálérték-megőrzés. A biztosítói keret ezt adómentesen rögzíti.</p>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- KALKULÁCIÓ -->
+<section id="kalkulator">
+  <div class="section-eyebrow">Szemléltető számítás</div>
+  <h2 class="section-title">Mit ér 15 év rendszeres megtakarítás?</h2>
+  <p class="section-lead">Az alábbi példa havi ~50 000 Ft-os (600 000 Ft/éves) rendszeres befizetésen alapul, 9%-os becsült éves átlaghozammal, az összes levont költség után. Tájékoztató kalkuláció.</p>
+  <div class="kalk-box">
+    <div class="kalk-params">
+      <div class="kalk-param"><div class="kalk-param-value">50 000 Ft</div><div class="kalk-param-label">Havi befizetés</div></div>
+      <div class="kalk-param"><div class="kalk-param-value">15 év</div><div class="kalk-param-label">Futamidő</div></div>
+      <div class="kalk-param"><div class="kalk-param-value">9%</div><div class="kalk-param-label">Becsült éves hozam</div></div>
+      <div class="kalk-param"><div class="kalk-param-value">5%</div><div class="kalk-param-label">Értékkövetés / év</div></div>
+    </div>
+    <div class="kalk-result">
+      <div>
+        <div class="kalk-result-label">Végeredmény (összes költség után)</div>
+        <div class="kalk-result-value">19 589 206 Ft</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:2rem">
+        <div><div class="kalk-result-label">Összes befizetés</div><div style="font-weight:600;font-size:1.05rem">12 947 138 Ft</div></div>
+        <div><div class="kalk-result-label">Teljes hozam</div><div style="font-weight:600;font-size:1.05rem;color:var(--accent)">6 642 068 Ft (+51,3%)</div></div>
+        <div><div class="kalk-result-label">Megtakarított adó</div><div style="font-weight:600;font-size:1.05rem;color:var(--gold)">1 859 779 Ft</div></div>
+      </div>
+    </div>
+    <div class="bar-chart"><div class="bars" id="barChart"></div></div>
+    <p style="font-size:.73rem;color:var(--text-dim);margin-top:1rem;line-height:1.6">Tájékoztató kalkuláció. A bemutatott értékek hozam-feltételezés és változatlan jogi környezet mellett érvényesek. A múltbeli teljesítmény nem jelent garanciát a jövőbeli eredményekre. Az oszlopok az egyes évek végén várható számlaértéket mutatják.</p>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- KÖLTSÉGEK -->
+<section id="koltseg">
+  <div class="section-eyebrow">Átlátható kondíciók</div>
+  <h2 class="section-title">Költségek &amp; Bónuszok</h2>
+  <p class="section-lead">A TKM (teljes költségmutató) 1,71–3,04% – az MNB nyilvántartásában nyilvánosan ellenőrizhető. Az első évek magasabb díjai a bónuszrendszeren keresztül a futamidő során teljes egészében visszatérülnek.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+    <div>
+      <div style="font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);margin-bottom:1rem">Költségek</div>
+      <table class="cost-table">
+        <thead><tr><th>Tétel</th><th>Mérték</th></tr></thead>
+        <tbody>
+          <tr><td>Szerződéskötési díj</td><td>Éves díj 102%-a (lojalitási bónuszon visszatérül)</td></tr>
+          <tr><td>Adminisztrációs díj</td><td>1–8. év: 16% · 9. évtől: 6%</td></tr>
+          <tr><td>Adminisztrációs díj (eseti)</td><td>1%</td></tr>
+          <tr><td>Vagyonarányos díj</td><td>4. évtől 2,45%/év</td></tr>
+          <tr><td>TKM</td><td>1,71–3,04% (MNB regiszter)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div style="font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem">Bónuszok</div>
+      <table class="cost-table">
+        <thead><tr><th>Bónusz</th><th>Mérték</th></tr></thead>
+        <tbody>
+          <tr class="bonus-row"><td>Díjnagyság bónusz</td><td>3–5% (min. 240 000 Ft/év befizetésnél)</td></tr>
+          <tr class="bonus-row"><td>Hűség bónusz (éves)</td><td>4–15. év: 5% · 16–20. év: 8%</td></tr>
+          <tr class="bonus-row"><td>Hűség bónusz</td><td>4–8. évi adm. díj alapján 10%</td></tr>
+          <tr class="bonus-row"><td>Hozamplusz bónusz</td><td>Főszámla értéke alapján 1%</td></tr>
+          <tr class="bonus-row"><td>Befektetési ktg.-visszatérítés</td><td>0,27–1,2% (alaptól függő)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div style="margin-top:1.75rem;padding:1.25rem 1.5rem;background:rgba(240,180,41,.06);border:1px solid rgba(240,180,41,.2);border-radius:12px;font-size:.87rem;color:var(--text-muted)">
+    <strong style="color:var(--gold)">Fontos:</strong> A szerződéskötési díj az első 3 év lojalitási számláján kerül elkülönítésre – ez a rész egyébként sem hozzáférhető ebben az időszakban. A bónuszrendszer a futamidő során <strong style="color:var(--text-main)">teljes egészében kompenzálja</strong> ezt az elkülönítést. A nettó kalkuláció minden költséget és bónuszt figyelembe vesz.
+  </div>
+</section>
+
+<footer>
+  <p>Jelen dokumentum tájékoztató és edukációs jellegű, nem minősül ajánlattételnek, befektetési tanácsnak vagy szerződéskötési felhívásnak. A bemutatott számok és kondíciók tájékoztató jellegűek. A múltbeli teljesítmény és jövőbeli becslés nem jelent garanciát a jövőbeli eredményekre.</p>
+</footer>
+
+<script>
+  const bars = document.getElementById('barChart');
+  const values = [820000,1720000,2710000,3800000,4990000,6350000,7880000,9580000,11450000,13560000,14800000,15820000,17050000,18230000,19589206];
+  const maxVal = Math.max(...values);
+  values.forEach((v,i) => {
+    const col = document.createElement('div');
+    col.className = 'bar-col';
+    const pct = Math.round((v/maxVal)*100);
+    col.innerHTML = '<div class="bar-fill" style="height:'+pct+'%" title="'+(v/1000000).toFixed(1)+'M Ft"></div><div class="bar-label">'+(i+1)+'.</div>';
+    bars.appendChild(col);
+  });
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if(window.scrollY >= s.offsetTop - 100) current = s.id; });
+    navLinks.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#'+current); });
+  });
+</script>
+</body>
+</html>
